@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.64
+
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/steadybit/extension-kit
+- build(deps): bump the gatling-maven-scaffold group
+- build(deps): bump the steadybit group with 3 updates
+- chore: ignore CVE-2026-77423 for jline pulled in by scala-compiler
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#173)
+- ci: restart test environments without the deployer token (#176)
+- ci: stop passing unused secrets to the shared workflow (#175)
+- fix: always close gatling enterprise response bodies
+- refactor: extract closeBody helper for gatling enterprise responses
+
 ## v1.0.63
 
 - ci: install the Snyk CLI for the prune with extension-kit's setup-snyk action
