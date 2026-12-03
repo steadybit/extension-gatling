@@ -22,6 +22,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"syscall"
@@ -228,8 +229,22 @@ func HasFileWithSuffix(root, suffix string) bool {
 	return found
 }
 
+// maskedCommand joins the command for logging, with the values of the user's system properties (-Dkey=value) replaced
+// by ***, as they may carry secrets. The properties the extension sets itself stay readable. Only for logging, the
+// executed command is unchanged.
+func maskedCommand(command []string) string {
+	masked := slices.Clone(command)
+	for i, arg := range masked {
+		key, _, found := strings.Cut(arg, "=")
+		if found && len(key) > 2 && strings.HasPrefix(key, "-D") && key != "-Dgatling.runDescription" && key != "-Dgatling.simulationClass" {
+			masked[i] = key + "=***"
+		}
+	}
+	return strings.Join(masked, " ")
+}
+
 func (l *GatlingLoadTestRunAction) Start(_ context.Context, state *GatlingLoadTestRunState) (*action_kit_api.StartResult, error) {
-	log.Info().Msgf("Starting Gatling load test with command: %s", strings.Join(state.Command, " "))
+	log.Info().Msgf("Starting Gatling load test with command: %s", maskedCommand(state.Command))
 	executionRoot := fmt.Sprintf("/tmp/steadybit/%v", state.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
