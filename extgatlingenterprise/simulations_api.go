@@ -11,8 +11,10 @@ import (
 	"github.com/steadybit/extension-gatling/config"
 	"github.com/steadybit/extension-kit/extbuild"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
+	"slices"
 	"time"
 )
 
@@ -124,7 +126,11 @@ func RunSimulation(simulationId string, title string, description string, system
 		return nil, err
 	}
 
-	log.Debug().Str("url", runSimulationUrl.String()).Str("body", string(bodyBytes)).Msg("Starting gatling simulation....")
+	// The body is not logged, the values of the system properties and environment variables may be secrets.
+	log.Debug().Str("url", runSimulationUrl.String()).
+		Strs("systemProperties", slices.Sorted(maps.Keys(systemProperties))).
+		Strs("environmentVariables", slices.Sorted(maps.Keys(environmentVariables))).
+		Msg("Starting gatling simulation....")
 	req, err := http.NewRequest("POST", runSimulationUrl.String(), bytes.NewBuffer(bodyBytes))
 	if err != nil {
 		return nil, err
