@@ -229,3 +229,12 @@ func TestRunDescription(t *testing.T) {
 		ExecutionId:   new(7),
 	}))
 }
+
+func Test_maskedCommand(t *testing.T) {
+	command := []string{"mvn", "integration-test", "-o", "-Dgatling.runDescription=\"run\"", "-Dgatling.simulationClass=MySimulation", "-Dpassword=secret ", "-Dtoken=a=b ", "-Pscala"}
+
+	got := maskedCommand(command)
+
+	assert.Equal(t, "mvn integration-test -o -Dgatling.runDescription=\"run\" -Dgatling.simulationClass=MySimulation -Dpassword=*** -Dtoken=*** -Pscala", got)
+	assert.Equal(t, "-Dpassword=secret ", command[5], "the command itself is unchanged")
+}
