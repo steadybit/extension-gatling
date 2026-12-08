@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: system property values are masked in the logged Gatling command
+
 ## v1.0.64
 
 - build(deps): bump github.com/KimMachineGun/automemlimit
