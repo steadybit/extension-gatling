@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## v1.0.65
 
+- build(deps): bump the gatling-maven-scaffold group
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: mask system property values in the logged gatling command
+- chore: stop logging the gatling enterprise start request body
+- chore: stop passing the unused token to ghcr-cleanup (#182)
 - fix: system property values are masked in the logged Gatling command
 
 ## v1.0.64
