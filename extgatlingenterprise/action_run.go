@@ -46,7 +46,7 @@ func (f RunAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          actionId,
 		Label:       "Gatling Enterprise",
-		Description: "Run a simulation via Gatling Enterprise",
+		Description: "Run a simulation via Gatling Enterprise.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Kind:        action_kit_api.LoadTest,
 		Icon:        new(actionIcon),
@@ -56,7 +56,7 @@ func (f RunAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionExactlyOne),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "simulation name",
+					Label: "Simulation name",
 					Query: "gatling.simulation.name=\"\"",
 				},
 			}),
@@ -74,8 +74,8 @@ func (f RunAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "systemProperties",
-				Label:       "Java System Properties",
-				Description: new("Java System Properties passed to the simulation"),
+				Label:       "Java system properties",
+				Description: new("Java system properties passed to the simulation."),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Required:    new(false),
 				Advanced:    new(true),
@@ -84,7 +84,7 @@ func (f RunAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "environmentVariables",
 				Label:       "Environment variables",
-				Description: new("Environment variables passed to the simulation"),
+				Description: new("Environment variables passed to the simulation."),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Required:    new(false),
 				Advanced:    new(true),
@@ -151,15 +151,15 @@ func (f RunAction) Start(_ context.Context, state *RunState) (*action_kit_api.St
 	if config.Config.EnterpriseApiBaseUrl == config.DefaultEnterpriseApiBaseUrl {
 		messages = []action_kit_api.Message{
 			{
-				Message: fmt.Sprintf("[Open Summary](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
+				Message: fmt.Sprintf("[Open summary](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
 				Type:    new("GATLING"),
 			},
 			{
-				Message: fmt.Sprintf("[Open Report](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s/details)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
+				Message: fmt.Sprintf("[Open report](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s/details)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
 				Type:    new("GATLING"),
 			},
 			{
-				Message: fmt.Sprintf("[Open Logs](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s/logs)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
+				Message: fmt.Sprintf("[Open logs](https://cloud.gatling.io/o/%s/simulations/%s/runs/%s/logs)", config.Config.EnterpriseOrganizationSlug, state.SimulationId, state.RunId),
 				Type:    new("GATLING"),
 			},
 		}

@@ -64,14 +64,14 @@ func (l *GatlingLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 		Kind:        action_kit_api.LoadTest,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that load tests are executed by the gatling extension participating in the experiment, consuming resources of the system that it is installed in.",
+			Content: "Please note that load tests are executed by the Gatling extension participating in the experiment, consuming resources of the system that it is installed in.",
 			Type:    action_kit_api.HintWarning,
 		},
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:        "file",
-				Label:       "Gatling Sources",
-				Description: new("Upload your Gatling Sources. zip files will be extracted."),
+				Label:       "Gatling sources",
+				Description: new("Upload your Gatling sources. ZIP files will be extracted."),
 				Type:        action_kit_api.ActionParameterTypeFile,
 				Required:    new(true),
 				AcceptedFileTypes: new([]string{
@@ -84,14 +84,14 @@ func (l *GatlingLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "parameter",
 				Label:       "Parameter",
-				Description: new("Parameters will be accessible from your Gatling Source via Java System Properties, e.g. System.getProperty(\"myParameter\")"),
+				Description: new("Parameters will be accessible from your Gatling source via Java system properties, e.g. System.getProperty(\"myParameter\")."),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Required:    new(false),
 			},
 			{
 				Name:        "simulation",
 				Label:       "Simulation",
-				Description: new("ClassName of the Simulation to execute. Can be omitted if there is only one simulation in the source files."),
+				Description: new("Class name of the simulation to execute. Can be omitted if there is only one simulation in the source files."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Required:    new(false),
 			},
@@ -105,7 +105,7 @@ func (l *GatlingLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 	if config.Config.EnableLocationSelection {
 		description.Parameters = append(description.Parameters, action_kit_api.ActionParameter{
 			Name:  "-",
-			Label: "Filter Gatling Locations",
+			Label: "Filter Gatling locations",
 			Type:  action_kit_api.ActionParameterTypeTargetSelection,
 			Order: new(3),
 		})
@@ -359,7 +359,7 @@ func (l *GatlingLoadTestRunAction) Stop(_ context.Context, state *GatlingLoadTes
 	if len(reports) == 0 {
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: fmt.Sprintf("Found no gatling report below %s, so none is attached to this run.", executionRoot),
+			Message: fmt.Sprintf("Found no Gatling report below %s, so none is attached to this run.", executionRoot),
 		})
 	}
 

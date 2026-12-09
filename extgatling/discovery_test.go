@@ -27,8 +27,8 @@ func TestDiscovery_DescribeTarget(t *testing.T) {
 	description := (&gatlingLocationDiscovery{}).DescribeTarget()
 
 	assert.Equal(t, targetType, description.Id)
-	assert.Equal(t, "Gatling Location", description.Label.One)
-	assert.Equal(t, "execution locations", *description.Category)
+	assert.Equal(t, "Gatling location", description.Label.One)
+	assert.Equal(t, "Execution locations", *description.Category)
 	assert.Len(t, description.Table.Columns, 4)
 	assert.Equal(t, "k8s.cluster-name", description.Table.OrderBy[0].Attribute)
 }

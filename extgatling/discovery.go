@@ -39,8 +39,8 @@ func (e *gatlingLocationDiscovery) Describe() discovery_kit_api.DiscoveryDescrip
 func (e *gatlingLocationDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       targetType,
-		Label:    discovery_kit_api.PluralLabel{One: "Gatling Location", Other: "Gatling Locations"},
-		Category: new("execution locations"),
+		Label:    discovery_kit_api.PluralLabel{One: "Gatling location", Other: "Gatling locations"},
+		Category: new("Execution locations"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(targetIcon),
 

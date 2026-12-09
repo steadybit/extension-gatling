@@ -5,7 +5,7 @@ package extgatlingenterprise
 
 import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
-const groupSimulationInputs = "Simulation Inputs"
+const groupSimulationInputs = "Simulation inputs"
 
 // They are passed as extraSystemProperties and extraEnvironmentVariables of the Gatling Enterprise run.
 var simulationInputsGroup = action_kit_api.ParameterGroup{

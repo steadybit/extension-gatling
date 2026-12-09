@@ -56,7 +56,7 @@ func TestDiscovery_DescribeTarget(t *testing.T) {
 	description := (&gatlingEnterpriseSimulationDiscovery{}).DescribeTarget()
 
 	assert.Equal(t, targetType, description.Id)
-	assert.Equal(t, "Gatling Enterprise Simulation", description.Label.One)
+	assert.Equal(t, "Gatling Enterprise simulation", description.Label.One)
 	assert.Equal(t, "Gatling", *description.Category)
 	assert.Len(t, description.Table.Columns, 2)
 	assert.Equal(t, "gatling.simulation.name", description.Table.OrderBy[0].Attribute)

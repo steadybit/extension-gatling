@@ -44,7 +44,7 @@ func (d *gatlingEnterpriseSimulationDiscovery) Describe() discovery_kit_api.Disc
 func (d *gatlingEnterpriseSimulationDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       targetType,
-		Label:    discovery_kit_api.PluralLabel{One: "Gatling Enterprise Simulation", Other: "Gatling Enterprise Simulations"},
+		Label:    discovery_kit_api.PluralLabel{One: "Gatling Enterprise simulation", Other: "Gatling Enterprise simulations"},
 		Category: new("Gatling"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(targetIcon),
@@ -69,15 +69,15 @@ func (d *gatlingEnterpriseSimulationDiscovery) DescribeAttributes() []discovery_
 		{
 			Attribute: "gatling.simulation.name",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Gatling Simulation Name",
-				Other: "Gatling Simulation Names",
+				One:   "Gatling simulation name",
+				Other: "Gatling simulation names",
 			},
 		},
 		{
 			Attribute: "gatling.simulation.class",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Gatling Simulation Class",
-				Other: "Gatling Simulation Classes",
+				One:   "Gatling simulation class",
+				Other: "Gatling simulation classes",
 			},
 		},
 	}
