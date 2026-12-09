@@ -69,14 +69,14 @@ func TestPrepare(t *testing.T) {
 		state := RunState{}
 		_, err := action.Prepare(context.Background(), &state, prepareRequest([]string{}, nil))
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "No simulation id provided")
+		assert.Contains(t, err.Error(), "No simulation ID provided")
 	})
 
 	t.Run("fails with more than one simulation id", func(t *testing.T) {
 		state := RunState{}
 		_, err := action.Prepare(context.Background(), &state, prepareRequest([]string{"sim-1", "sim-2"}, nil))
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "More than one simulation id provided")
+		assert.Contains(t, err.Error(), "More than one simulation ID provided")
 	})
 
 	t.Run("copies context and key/value config into the state", func(t *testing.T) {

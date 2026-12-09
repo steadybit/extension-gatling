@@ -131,15 +131,15 @@ type GatlingLoadTestRunConfig struct {
 func (l *GatlingLoadTestRunAction) Prepare(_ context.Context, state *GatlingLoadTestRunState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config GatlingLoadTestRunConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 	executionRoot := fmt.Sprintf("/tmp/steadybit/%v", request.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	if err := exec.Command("cp", "-r", "gatling-maven-scaffold", executionRoot).Run(); err != nil {
-		return nil, extension_kit.ToError("Failed to copy gatling scaffold.", err)
+		return nil, extension_kit.ToError("Failed to copy Gatling scaffold", err)
 	}
 	srcFolder := fmt.Sprintf("%v/gatling-maven-scaffold/src/test/code", executionRoot)
 	if err := os.Mkdir(srcFolder, 0755); err != nil {
-		return nil, extension_kit.ToError("Failed to create src folder.", err)
+		return nil, extension_kit.ToError("Failed to create src folder", err)
 	}
 
 	var messages []action_kit_api.Message
@@ -147,7 +147,7 @@ func (l *GatlingLoadTestRunAction) Prepare(_ context.Context, state *GatlingLoad
 		log.Info().Msgf("Extracting %s to %s", config.File, srcFolder)
 		skipped, err := unzip(config.File, srcFolder)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to unzip file.", err)
+			return nil, extension_kit.ToError("Failed to unzip file", err)
 		}
 		if len(skipped) > 0 {
 			messages = append(messages, action_kit_api.Message{
@@ -157,7 +157,7 @@ func (l *GatlingLoadTestRunAction) Prepare(_ context.Context, state *GatlingLoad
 		}
 	} else {
 		if err := exec.Command("mv", config.File, srcFolder).Run(); err != nil {
-			return nil, extension_kit.ToError("Failed to move file.", err)
+			return nil, extension_kit.ToError("Failed to move file", err)
 		}
 	}
 	oldSrcFolder := srcFolder
@@ -171,11 +171,11 @@ func (l *GatlingLoadTestRunAction) Prepare(_ context.Context, state *GatlingLoad
 		log.Info().Msg("Detected Java files, using Java")
 		srcFolder = fmt.Sprintf("%v/gatling-maven-scaffold/src/test/java", executionRoot)
 	} else {
-		return nil, extension_kit.ExtensionError{Title: "No source files found."}
+		return nil, extension_kit.ExtensionError{Title: "No source files found"}
 	}
 	err := os.Rename(oldSrcFolder, srcFolder)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to prepare source folder.", err)
+		return nil, extension_kit.ToError("Failed to prepare source folder", err)
 	}
 
 	//available parameters: mvn gatling:help -Ddetail=true -Dgoal=test
@@ -253,7 +253,7 @@ func (l *GatlingLoadTestRunAction) Start(_ context.Context, state *GatlingLoadTe
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to start command.", err)
+		return nil, extension_kit.ToError("Failed to start command", err)
 	}
 
 	state.Pid = cmd.Process.Pid
@@ -292,7 +292,8 @@ func (l *GatlingLoadTestRunAction) Status(_ context.Context, state *GatlingLoadT
 		result.Completed = true
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Failed),
-			Title:  "Gatling run ended with failing assertions. Reports are attached.",
+			Title:  "Gatling run ended with failing assertions",
+			Detail: extutil.Ptr("Reports are attached."),
 		}
 	} else {
 		result.Completed = true
@@ -340,7 +341,8 @@ func (l *GatlingLoadTestRunAction) Stop(_ context.Context, state *GatlingLoadTes
 		if exitCode == 2 {
 			resultErr = &action_kit_api.ActionKitError{
 				Status: extutil.Ptr(action_kit_api.Failed),
-				Title:  "Gatling run ended with failing assertions. Reports are attached.",
+				Title:  "Gatling run ended with failing assertions",
+				Detail: extutil.Ptr("Reports are attached."),
 			}
 		} else if exitCode != 130 { //130 is "killed by SIGINT" which is expected when you cancel a run
 			resultErr = &action_kit_api.ActionKitError{
@@ -354,7 +356,7 @@ func (l *GatlingLoadTestRunAction) Stop(_ context.Context, state *GatlingLoadTes
 	executionRoot := fmt.Sprintf("/tmp/steadybit/%v", state.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	reports, err := findReportFolders(executionRoot)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to look for gatling reports", err)
+		return nil, extension_kit.ToError("Failed to look for Gatling reports", err)
 	}
 	if len(reports) == 0 {
 		messages = append(messages, action_kit_api.Message{

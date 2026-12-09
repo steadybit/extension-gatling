@@ -103,7 +103,7 @@ func TestPrepare_FailsWithoutSourceFiles(t *testing.T) {
 	_, _, err := prepareInRepoRoot(t, executionId, map[string]any{"file": archive})
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "No source files found.")
+	assert.Contains(t, err.Error(), "No source files found")
 }
 
 func TestPrepare_FailsWhenTheSourceCannotBeMoved(t *testing.T) {
@@ -112,7 +112,7 @@ func TestPrepare_FailsWhenTheSourceCannotBeMoved(t *testing.T) {
 	_, _, err := prepareInRepoRoot(t, executionId, map[string]any{"file": "/does/not/exist.java"})
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "Failed to move file.")
+	assert.Contains(t, err.Error(), "Failed to move file")
 }
 
 func TestPrepare_FailsWithInvalidConfig(t *testing.T) {
@@ -121,7 +121,7 @@ func TestPrepare_FailsWithInvalidConfig(t *testing.T) {
 	})
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "Failed to unmarshal the config.")
+	assert.Contains(t, err.Error(), "Failed to unmarshal the config")
 }
 
 // startScript starts the given shell script in place of maven inside a prepared execution root.
@@ -164,7 +164,7 @@ func TestStatus_ReportsTheExitCode(t *testing.T) {
 		title  string
 	}{
 		{name: "success", exit: 0},
-		{name: "failing assertions", exit: 2, status: new(action_kit_api.Failed), title: "Gatling run ended with failing assertions. Reports are attached."},
+		{name: "failing assertions", exit: 2, status: new(action_kit_api.Failed), title: "Gatling run ended with failing assertions"},
 		{name: "error", exit: 1, status: new(action_kit_api.Errored), title: "Gatling run errored, exit-code 1"},
 	}
 	for _, tc := range cases {
@@ -254,7 +254,7 @@ func TestStop_ErroredRunWithoutReport(t *testing.T) {
 	assert.Equal(t, new(action_kit_api.Errored), result.Error.Status)
 	assert.Equal(t, "Gatling run errored, exit-code 3", result.Error.Title)
 	assert.Empty(t, *result.Artifacts)
-	assert.Contains(t, messageTexts(*result.Messages), fmt.Sprintf("Found no gatling report below %s, so none is attached to this run.", root))
+	assert.Contains(t, messageTexts(*result.Messages), fmt.Sprintf("Found no Gatling report below %s, so none is attached to this run.", root))
 }
 
 func TestStop_InterruptsARunningLoadTest(t *testing.T) {

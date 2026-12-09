@@ -109,10 +109,10 @@ func (f RunAction) Describe() action_kit_api.ActionDescription {
 func (f RunAction) Prepare(_ context.Context, state *RunState, raw action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	simulationIds := raw.Target.Attributes["gatling.simulation.id"]
 	if len(simulationIds) == 0 {
-		return nil, extension_kit.ToError("No simulation id provided", nil)
+		return nil, extension_kit.ToError("No simulation ID provided", nil)
 	}
 	if len(simulationIds) > 1 {
-		return nil, extension_kit.ToError("More than one simulation id provided", nil)
+		return nil, extension_kit.ToError("More than one simulation ID provided", nil)
 	}
 	state.SimulationId = simulationIds[0]
 	if raw.ExecutionContext.ExecutionId != nil {
