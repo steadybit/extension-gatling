@@ -64,7 +64,7 @@ func (l *GatlingLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 		Kind:        action_kit_api.LoadTest,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that load tests are executed by the Gatling extension participating in the experiment, consuming resources of the system that it is installed in.",
+			Content: "Load tests run in the Gatling extension that takes part in the experiment and use the resources of the system it is installed on.",
 			Type:    action_kit_api.HintWarning,
 		},
 		Parameters: []action_kit_api.ActionParameter{
@@ -299,7 +299,7 @@ func (l *GatlingLoadTestRunAction) Status(_ context.Context, state *GatlingLoadT
 		result.Completed = true
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  fmt.Sprintf("Gatling run errored, exit-code %d", exitCode),
+			Title:  fmt.Sprintf("Gatling run failed with exit code %d", exitCode),
 		}
 	}
 
@@ -347,7 +347,7 @@ func (l *GatlingLoadTestRunAction) Stop(_ context.Context, state *GatlingLoadTes
 		} else if exitCode != 130 { //130 is "killed by SIGINT" which is expected when you cancel a run
 			resultErr = &action_kit_api.ActionKitError{
 				Status: extutil.Ptr(action_kit_api.Errored),
-				Title:  fmt.Sprintf("Gatling run errored, exit-code %d", exitCode),
+				Title:  fmt.Sprintf("Gatling run failed with exit code %d", exitCode),
 			}
 		}
 	}

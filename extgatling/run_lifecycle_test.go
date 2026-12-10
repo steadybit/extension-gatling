@@ -165,7 +165,7 @@ func TestStatus_ReportsTheExitCode(t *testing.T) {
 	}{
 		{name: "success", exit: 0},
 		{name: "failing assertions", exit: 2, status: new(action_kit_api.Failed), title: "Gatling run ended with failing assertions"},
-		{name: "error", exit: 1, status: new(action_kit_api.Errored), title: "Gatling run errored, exit-code 1"},
+		{name: "error", exit: 1, status: new(action_kit_api.Errored), title: "Gatling run failed with exit code 1"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -252,7 +252,7 @@ func TestStop_ErroredRunWithoutReport(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, result.Error)
 	assert.Equal(t, new(action_kit_api.Errored), result.Error.Status)
-	assert.Equal(t, "Gatling run errored, exit-code 3", result.Error.Title)
+	assert.Equal(t, "Gatling run failed with exit code 3", result.Error.Title)
 	assert.Empty(t, *result.Artifacts)
 	assert.Contains(t, messageTexts(*result.Messages), fmt.Sprintf("Found no Gatling report below %s, so none is attached to this run.", root))
 }
