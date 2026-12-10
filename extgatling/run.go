@@ -299,7 +299,7 @@ func (l *GatlingLoadTestRunAction) Status(_ context.Context, state *GatlingLoadT
 		result.Completed = true
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  fmt.Sprintf("Gatling run errored, exit-code %d", exitCode),
+			Title:  fmt.Sprintf("Gatling run failed with exit code %d", exitCode),
 		}
 	}
 
@@ -347,7 +347,7 @@ func (l *GatlingLoadTestRunAction) Stop(_ context.Context, state *GatlingLoadTes
 		} else if exitCode != 130 { //130 is "killed by SIGINT" which is expected when you cancel a run
 			resultErr = &action_kit_api.ActionKitError{
 				Status: extutil.Ptr(action_kit_api.Errored),
-				Title:  fmt.Sprintf("Gatling run errored, exit-code %d", exitCode),
+				Title:  fmt.Sprintf("Gatling run failed with exit code %d", exitCode),
 			}
 		}
 	}
