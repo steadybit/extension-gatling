@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## v1.0.66
 
 - fix: hints and error details state the fact or the next step directly, without "please"
-- fix: the run error title says "failed with exit code", like the run log
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+- fix: sentence case for all user-visible texts (#186)
+- fix: the run error title says "failed with exit code", like the run log
+- fix: wording fixes in texts users read (#188)
 
 ## v1.0.65
 
