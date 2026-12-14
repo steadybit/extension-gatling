@@ -32,3 +32,10 @@ vulnerabilities:
   - id: CVE-2026-102554
     statement: Wait for a Maven release that bundles guava >= 33.7.2
     expired_at: 2027-04-01
+  - id: CVE-2026-77421
+    paths:
+      - home/steadybit/.m2/repository/org/jline/jline/3.29.0/jline-3.29.0-jdk8.jar
+    statement: |
+      jline 3.29.0 is pinned by scala-compiler 2.13.18 (latest stable), which scala-maven-plugin resolves for the Gatling scala profile (fixed in 3.30.15 / 4.3.1).
+      Waiting for a Scala 2.13 release that bumps the dependency.
+    expired_at: 2027-02-01
