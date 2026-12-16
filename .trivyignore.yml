@@ -30,7 +30,7 @@ vulnerabilities:
       Waiting for a Scala 2.13 release that bumps the dependency.
     expired_at: 2027-02-01
   - id: CVE-2026-102554
-    statement: Wait for a Maven release that bundles guava >= 33.7.2
+    statement: Wait for a kotlin-maven-plugin release that brings guava >= 33.7.2
     expired_at: 2027-04-01
   - id: CVE-2026-77421
     paths:
