@@ -15,8 +15,8 @@
 		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
 		<maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
-		<!-- CVE-2026-87795 et al.: maven-jar-plugin 3.5.1 brings plexus-archiver 4.12.0 with zstd-jni 1.5.7-9; remove once it brings zstd-jni >= 1.5.7-14 -->
-		<plexus-archiver.version>4.16.1</plexus-archiver.version>
+		<!-- CVE-2026-150713, CVE-2026-150714, CVE-2026-150715: plexus-archiver (maven-jar-plugin, scala-maven-plugin) brings an older one; remove once both bring >= 1.6.0-2 -->
+		<zstd-jni.version>1.6.0-2</zstd-jni.version>
 		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<kotlin.version>2.5.0</kotlin.version>
 		<kotlin.compiler.daemon>false</kotlin.compiler.daemon>
@@ -69,9 +69,9 @@
 				<version>${maven-jar-plugin.version}</version>
 				<dependencies>
 					<dependency>
-						<groupId>org.codehaus.plexus</groupId>
-						<artifactId>plexus-archiver</artifactId>
-						<version>${plexus-archiver.version}</version>
+						<groupId>com.github.luben</groupId>
+						<artifactId>zstd-jni</artifactId>
+						<version>${zstd-jni.version}</version>
 					</dependency>
 				</dependencies>
 			</plugin>
@@ -165,6 +165,13 @@
 						<groupId>net.alchim31.maven</groupId>
 						<artifactId>scala-maven-plugin</artifactId>
 						<version>${scala-maven-plugin.version}</version>
+						<dependencies>
+							<dependency>
+								<groupId>com.github.luben</groupId>
+								<artifactId>zstd-jni</artifactId>
+								<version>${zstd-jni.version}</version>
+							</dependency>
+						</dependencies>
 						<executions>
 							<execution>
 								<goals>
