@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- chore: update the bundled Gatling to 3.17.0 and the Gatling Maven plugin to 4.23.0
 - chore: update zstd-jni in the bundled Maven plugins to 1.6.0-2 (CVE-2026-150713, CVE-2026-150714, CVE-2026-150715)
 
 ## v1.0.67

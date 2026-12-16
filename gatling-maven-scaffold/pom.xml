@@ -10,8 +10,8 @@
 	<properties>
 		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<gatling.version>3.16.1</gatling.version>
-		<gatling-maven-plugin.version>4.22.4</gatling-maven-plugin.version>
+		<gatling.version>3.17.0</gatling.version>
+		<gatling-maven-plugin.version>4.23.0</gatling-maven-plugin.version>
 		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
 		<maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
@@ -21,29 +21,7 @@
 		<kotlin.version>2.5.0</kotlin.version>
 		<kotlin.compiler.daemon>false</kotlin.compiler.daemon>
 		<scala-maven-plugin.version>4.10.2</scala-maven-plugin.version>
-		<jackson.version>2.23.0</jackson.version>
-		<!-- CVE-2026-111497: gatling-http-client 3.16.0 brings 1.23.0; remove once it brings >= 1.24.0 -->
-		<brotli4j.version>1.24.0</brotli4j.version>
 	</properties>
-
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>com.fasterxml.jackson</groupId>
-				<artifactId>jackson-bom</artifactId>
-				<version>${jackson.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-			<dependency>
-				<groupId>com.aayushatharva.brotli4j</groupId>
-				<artifactId>brotli4j-bom</artifactId>
-				<version>${brotli4j.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
 
 	<dependencies>
 		<dependency>
@@ -83,19 +61,6 @@
 				<groupId>io.gatling</groupId>
 				<artifactId>gatling-maven-plugin</artifactId>
 				<version>${gatling-maven-plugin.version}</version>
-				<!-- Force jackson.version on the plugin classpath, the dependencyManagement above does not apply to plugins -->
-				<dependencies>
-					<dependency>
-						<groupId>com.fasterxml.jackson.core</groupId>
-						<artifactId>jackson-core</artifactId>
-						<version>${jackson.version}</version>
-					</dependency>
-					<dependency>
-						<groupId>com.fasterxml.jackson.core</groupId>
-						<artifactId>jackson-databind</artifactId>
-						<version>${jackson.version}</version>
-					</dependency>
-				</dependencies>
 				<configuration>
 					<jvmArgs>
 						<jvmArg>-Djava.util.prefs.systemRoot=/tmp/.java</jvmArg>
