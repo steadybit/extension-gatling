@@ -1,10 +1,21 @@
 # Changelog
 
-## Unreleased
+## v1.0.68
 
 - chore: update the bundled Gatling to 3.17.0 and the Gatling Maven plugin to 4.23.0
 - chore: update the bundled Maven to 3.10.3
 - chore: update zstd-jni in the bundled Maven plugins to 1.6.0-2 (CVE-2026-150713, CVE-2026-150714, CVE-2026-150715)
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.18
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- k8s.io/api v0.37.2 → v0.37.3
+- k8s.io/apimachinery v0.37.2 → v0.37.3
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.2 → v0.37.3
+- maven 3.9.16 → 3.10.3
 
 ## v1.0.67
 
