@@ -17,12 +17,12 @@ import (
 	"github.com/steadybit/extension-kit/extcmd"
 	"github.com/steadybit/extension-kit/extconversion"
 	"github.com/steadybit/extension-kit/extfile"
+	"github.com/steadybit/extension-kit/extmask"
 	"github.com/steadybit/extension-kit/extutil"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"slices"
 	"sort"
 	"strings"
 	"syscall"
@@ -229,27 +229,32 @@ func HasFileWithSuffix(root, suffix string) bool {
 	return found
 }
 
-// maskedCommand joins the command for logging, with the values of the user's system properties (-Dkey=value) replaced
-// by ***, as they may carry secrets. The properties the extension sets itself stay readable. Only for logging, the
-// executed command is unchanged.
-func maskedCommand(command []string) string {
-	masked := slices.Clone(command)
-	for i, arg := range masked {
-		key, _, found := strings.Cut(arg, "=")
-		if found && len(key) > 2 && strings.HasPrefix(key, "-D") && key != "-Dgatling.runDescription" && key != "-Dgatling.simulationClass" {
-			masked[i] = key + "=***"
-		}
+// secretArgs are the user's system properties (-Dkey=value), which may carry secrets. The properties the extension sets
+// itself stay readable.
+var secretArgs = extmask.Args{
+	Prefixes: []string{"-D"},
+	Keep:     []string{"gatling.runDescription", "gatling.simulationClass"},
+}
+
+// secretValues returns the values of the user's system properties, to hide them in Gatling's output. Prepare appends a
+// space to each value, which the output doesn't show.
+func secretValues(command []string) []string {
+	var values []string
+	for _, value := range secretArgs.Values(command) {
+		values = append(values, strings.TrimSpace(value))
 	}
-	return strings.Join(masked, " ")
+	return values
 }
 
 func (l *GatlingLoadTestRunAction) Start(_ context.Context, state *GatlingLoadTestRunState) (*action_kit_api.StartResult, error) {
-	log.Info().Msgf("Starting Gatling load test with command: %s", maskedCommand(state.Command))
+	log.Info().Msgf("Starting Gatling load test with command: %s", secretArgs.Join(state.Command))
 	executionRoot := fmt.Sprintf("/tmp/steadybit/%v", state.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	cmd.Dir = fmt.Sprintf("%v/gatling-maven-scaffold", executionRoot)
 	cmdState := extcmd.NewCmdState(cmd)
+	// simulations may print the properties they get, so their values must not show in the execution log
+	cmdState.MaskValues(secretValues(state.Command)...)
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
