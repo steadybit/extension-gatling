@@ -56,6 +56,7 @@ RUN apt-get -qq update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install Maven
+# The example credentials in Maven's conf/settings.xml (all in comments) are blanked: Trivy (>= 0.71) reports them as secrets.
 ENV MAVEN_VERSION=3.10.3
 ENV MAVEN_BASE_URL=https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries
 ENV MAVEN_FILENAME=apache-maven-${MAVEN_VERSION}-bin.tar.gz
@@ -72,6 +73,9 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y wget tar && \
            /opt/apache-maven-${MAVEN_VERSION}/README.txt \
            /opt/apache-maven-${MAVEN_VERSION}/doc \
            /opt/apache-maven-${MAVEN_VERSION}/src.zip && \
+    sed -i -e 's#<password>[^<]*</password>#<password></password>#' \
+           -e 's#<passphrase>[^<]*</passphrase>#<passphrase></passphrase>#' \
+           /opt/apache-maven-${MAVEN_VERSION}/conf/settings.xml && \
     ln -s /opt/apache-maven-${MAVEN_VERSION}/bin/mvn /usr/bin/mvn
 ENV MAVEN_HOME=/opt/apache-maven-${MAVEN_VERSION}
 ENV PATH="${MAVEN_HOME}/bin:${PATH}"
