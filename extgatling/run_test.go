@@ -6,13 +6,16 @@ package extgatling
 
 import (
 	"context"
+	"fmt"
 	"github.com/google/uuid"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
+	"github.com/steadybit/extension-kit/extcmd"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestHasFileWithSuffix(t *testing.T) {
@@ -233,8 +236,40 @@ func TestRunDescription(t *testing.T) {
 func Test_maskedCommand(t *testing.T) {
 	command := []string{"mvn", "integration-test", "-o", "-Dgatling.runDescription=\"run\"", "-Dgatling.simulationClass=MySimulation", "-Dpassword=secret ", "-Dtoken=a=b ", "-Pscala"}
 
-	got := maskedCommand(command)
+	got := secretArgs.Join(command)
 
 	assert.Equal(t, "mvn integration-test -o -Dgatling.runDescription=\"run\" -Dgatling.simulationClass=MySimulation -Dpassword=*** -Dtoken=*** -Pscala", got)
 	assert.Equal(t, "-Dpassword=secret ", command[5], "the command itself is unchanged")
+	assert.Equal(t, []string{"secret", "a=b"}, secretValues(command), "without the space Prepare appends")
+}
+
+func TestGatlingOutputHidesPropertyValues(t *testing.T) {
+	executionId := uuid.New()
+	dir := fmt.Sprintf("/tmp/steadybit/%v/gatling-maven-scaffold", executionId)
+	require.NoError(t, os.MkdirAll(dir, 0o755))
+	t.Cleanup(func() { _ = os.RemoveAll(fmt.Sprintf("/tmp/steadybit/%v", executionId)) })
+
+	// stands in for a simulation that prints a property; sh ignores the arguments after the script
+	state := &GatlingLoadTestRunState{
+		ExecutionId: executionId,
+		Command: []string{"sh", "-c", `echo "using token s3cr3t-token for MySimulation"`,
+			"-Dgatling.simulationClass=MySimulation", "-Dtoken=s3cr3t-token "},
+	}
+	action := &GatlingLoadTestRunAction{}
+
+	_, err := action.Start(context.Background(), state)
+	require.NoError(t, err)
+	t.Cleanup(func() { extcmd.RemoveCmdState(state.CmdStateID) })
+
+	var lines []string
+	require.Eventually(t, func() bool {
+		result, err := action.Status(context.Background(), state)
+		require.NoError(t, err)
+		for _, m := range *result.Messages {
+			lines = append(lines, m.Message)
+		}
+		return result.Completed
+	}, 5*time.Second, 50*time.Millisecond)
+
+	assert.Equal(t, []string{"using token *** for MySimulation"}, lines)
 }

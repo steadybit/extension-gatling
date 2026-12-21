@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: the run log no longer shows the values of the properties set in the "Parameter" parameter when the simulation prints them, e.g. in a URL or a header
+
 ## v1.0.69
 
 ### Dependency updates
