@@ -48,6 +48,8 @@ LABEL "version"="${VERSION}"
 LABEL "revision"="${REVISION}"
 RUN echo "$VERSION" > /version.txt && echo "$REVISION" > /revision.txt
 
+# The CI passes the build date as APT_REFRESH, so rebuilding the same commit on a later day refreshes the OS packages.
+ARG APT_REFRESH
 RUN apt-get -qq update && \
     apt-get -qq -y upgrade && \
     apt-get -qq -y --no-install-recommends install procps wget tar && \

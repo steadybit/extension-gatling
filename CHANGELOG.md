@@ -4,6 +4,12 @@
 
 - fix: the run log no longer shows the values of the properties set in the "Parameter" parameter when the simulation prints them, e.g. in a URL or a header
 
+## v1.0.69
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.18 → v1.4.19
+
 ## v1.0.68
 
 - chore: update the bundled Gatling to 3.17.0 and the Gatling Maven plugin to 4.23.0
