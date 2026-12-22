@@ -241,6 +241,7 @@ func Test_maskedCommand(t *testing.T) {
 	assert.Equal(t, "mvn integration-test -o -Dgatling.runDescription=\"run\" -Dgatling.simulationClass=MySimulation -Dpassword=*** -Dtoken=*** -Pscala", got)
 	assert.Equal(t, "-Dpassword=secret ", command[5], "the command itself is unchanged")
 	assert.Equal(t, []string{"secret", "a=b"}, secretValues(command), "without the space Prepare appends")
+	assert.Empty(t, secretValues([]string{"mvn", "-Dusers=1000 ", "-Dduration=3600 "}), "load settings stay readable")
 }
 
 func TestGatlingOutputHidesPropertyValues(t *testing.T) {
@@ -252,8 +253,8 @@ func TestGatlingOutputHidesPropertyValues(t *testing.T) {
 	// stands in for a simulation that prints a property; sh ignores the arguments after the script
 	state := &GatlingLoadTestRunState{
 		ExecutionId: executionId,
-		Command: []string{"sh", "-c", `echo "using token s3cr3t-token for MySimulation"`,
-			"-Dgatling.simulationClass=MySimulation", "-Dtoken=s3cr3t-token "},
+		Command: []string{"sh", "-c", `echo "using token s3cr3t-token for MySimulation, 1000 users"`,
+			"-Dgatling.simulationClass=MySimulation", "-Dtoken=s3cr3t-token ", "-Dusers=1000 "},
 	}
 	action := &GatlingLoadTestRunAction{}
 
@@ -264,12 +265,14 @@ func TestGatlingOutputHidesPropertyValues(t *testing.T) {
 	var lines []string
 	require.Eventually(t, func() bool {
 		result, err := action.Status(context.Background(), state)
-		require.NoError(t, err)
+		if err != nil {
+			return false
+		}
 		for _, m := range *result.Messages {
 			lines = append(lines, m.Message)
 		}
 		return result.Completed
 	}, 5*time.Second, 50*time.Millisecond)
 
-	assert.Equal(t, []string{"using token *** for MySimulation"}, lines)
+	assert.Equal(t, []string{"using token *** for MySimulation, 1000 users"}, lines, "only values with a secret name are hidden")
 }

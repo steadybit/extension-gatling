@@ -236,11 +236,12 @@ var secretArgs = extmask.Args{
 	Keep:     []string{"gatling.runDescription", "gatling.simulationClass"},
 }
 
-// secretValues returns the values of the user's system properties, to hide them in Gatling's output. Prepare appends a
+// secretValues returns the values of the user's system properties whose name looks secret, to hide them in Gatling's
+// output. Other properties are load settings ("users=1000"); hiding them would garble the stats. Prepare appends a
 // space to each value, which the output doesn't show.
 func secretValues(command []string) []string {
 	var values []string
-	for _, value := range secretArgs.Values(command) {
+	for _, value := range secretArgs.SecretValues(command) {
 		values = append(values, strings.TrimSpace(value))
 	}
 	return values
@@ -253,7 +254,7 @@ func (l *GatlingLoadTestRunAction) Start(_ context.Context, state *GatlingLoadTe
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	cmd.Dir = fmt.Sprintf("%v/gatling-maven-scaffold", executionRoot)
 	cmdState := extcmd.NewCmdState(cmd)
-	// simulations may print the properties they get, so their values must not show in the execution log
+	// simulations may print the properties they get, so secret values must not show in the execution log
 	cmdState.MaskValues(secretValues(state.Command)...)
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()

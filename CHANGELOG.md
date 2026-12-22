@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- fix: the run log no longer shows the values of the properties set in the "Parameter" parameter when the simulation prints them, e.g. in a URL or a header
+- fix: the run log no longer shows the values of the properties in the "Parameter" parameter whose name looks like a secret (it contains key, token, secret, pass, pwd, credential or auth) when the simulation prints them, e.g. in a URL or a header. Other properties, such as the number of users, are settings and stay readable
 
 ## v1.0.70
 
