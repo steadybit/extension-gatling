@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.0.70
+    created: "2026-12-28T15:58:12.961876777Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit gatling extension Helm chart for Kubernetes.
+    digest: 5633e5b7d00809286b9c661466b40ccc187ffa65a13ba6b1c5efba37fa61f328
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-gatling
+    sources:
+    - https://github.com/steadybit/extension-gatling
+    urls:
+    - https://github.com/steadybit/extension-gatling/releases/download/steadybit-extension-gatling-1.1.81/steadybit-extension-gatling-1.1.81.tgz
+    version: 1.1.81
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.0.70
     created: "2026-12-28T06:35:58.635769901Z"
     dependencies:
     - name: extensionlib
@@ -2822,4 +2848,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-gatling/releases/download/steadybit-extension-gatling-1.0.0/steadybit-extension-gatling-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-28T06:35:58.636121276Z"
+generated: "2026-12-28T15:58:12.962377154Z"
