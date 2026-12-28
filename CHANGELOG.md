@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: the run log no longer shows the values of the properties in the "Parameter" parameter whose name looks like a secret (it contains key, token, secret, pass, pwd, credential, auth, cookie, session, bearer, jwt or dsn), nor the passwords in URL values, when the simulation prints them, e.g. in a URL or a header. Other properties, such as the number of users, are settings and stay readable
+- feat(chart): optional NetworkPolicy that only admits the Steadybit agent to the extension port (`networkPolicy.create` or `global.networkPolicy.create`, off by default)
 
 ## v1.0.70
 
