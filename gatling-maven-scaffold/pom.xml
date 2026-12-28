@@ -18,7 +18,7 @@
 		<maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
 		<!-- CVE-2026-150713, CVE-2026-150714, CVE-2026-150715: plexus-archiver (maven-jar-plugin, scala-maven-plugin) brings an older one; remove once both bring >= 1.6.0-2 -->
-		<zstd-jni.version>1.6.0-2</zstd-jni.version>
+		<zstd-jni.version>1.6.0-3</zstd-jni.version>
 		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<kotlin.version>2.5.0</kotlin.version>
 		<kotlin.compiler.daemon>false</kotlin.compiler.daemon>
