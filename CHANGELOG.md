@@ -4,6 +4,10 @@
 
 - fix: the run log no longer shows the values of the properties set in the "Parameter" parameter when the simulation prints them, e.g. in a URL or a header
 
+## v1.0.70
+
+- chore: update pebble in the bundled Gatling to 4.2.2 (CVE-2026-155153)
+
 ## v1.0.69
 
 ### Dependency updates
