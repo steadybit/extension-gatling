@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.0.70
 
 - chore: update pebble in the bundled Gatling to 4.2.2 (CVE-2026-155153)
 
