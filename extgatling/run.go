@@ -240,11 +240,13 @@ var secretArgs = extmask.Args{
 // output. Other properties are load settings ("users=1000"); hiding them would garble the stats. Prepare appends a
 // space to each value, which the output doesn't show.
 func secretValues(command []string) []string {
-	var values []string
-	for _, value := range secretArgs.SecretValues(command) {
-		values = append(values, strings.TrimSpace(value))
+	// trim the space Prepare appends before the values are read: with it, a URL without a path doesn't parse and its
+	// password would not be found
+	trimmed := make([]string, len(command))
+	for i, arg := range command {
+		trimmed[i] = strings.TrimSpace(arg)
 	}
-	return values
+	return secretArgs.SecretValues(trimmed)
 }
 
 func (l *GatlingLoadTestRunAction) Start(_ context.Context, state *GatlingLoadTestRunState) (*action_kit_api.StartResult, error) {

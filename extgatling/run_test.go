@@ -242,6 +242,8 @@ func Test_maskedCommand(t *testing.T) {
 	assert.Equal(t, "-Dpassword=secret ", command[5], "the command itself is unchanged")
 	assert.Equal(t, []string{"secret", "a=b"}, secretValues(command), "without the space Prepare appends")
 	assert.Empty(t, secretValues([]string{"mvn", "-Dusers=1000 ", "-Dduration=3600 "}), "load settings stay readable")
+	assert.Equal(t, []string{"hunter22"}, secretValues([]string{"mvn", "-Dbase=https://bob:hunter22@api.example.com "}),
+		"the password of a URL without a path, despite the space Prepare appends")
 }
 
 func TestGatlingOutputHidesPropertyValues(t *testing.T) {
